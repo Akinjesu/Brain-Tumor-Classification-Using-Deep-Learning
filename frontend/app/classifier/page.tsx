@@ -1,24 +1,31 @@
-import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
-import Classifier from "@/components/Classifier";
-import Disclaimer from "@/components/Disclaimer";
-
-export const metadata: Metadata = {
-  title: "Classifier",
-  description: "Upload a brain MRI scan and classify it as glioma, meningioma, pituitary tumor or no tumor.",
-  alternates: { canonical: "/classifier" },
-};
+import Navbar from "@/components/navbar";
+import ClassifierCard from "@/components/classifiercard";
+import Footer from "@/components/footer";
 
 export default function ClassifierPage() {
   return (
     <>
-      <PageHeader eyebrow="Classifier" title={<>Classify an <span className="font-serif font-normal italic">MRI scan</span></>}>
-        Upload one brain MRI slice. The model returns its top class and a score for each of the four categories.
-      </PageHeader>
-      <section className="mx-auto max-w-6xl px-6 py-12">
-        <Classifier />
-        <Disclaimer className="mt-6" />
-      </section>
+      <Navbar />
+
+      <main className="min-h-screen bg-slate-50 py-16">
+        <div className="mx-auto max-w-7xl px-6">
+
+          <div className="mb-12 text-center">
+            <h1 className="text-5xl font-bold text-slate-900">
+              Brain Tumor Classifier
+            </h1>
+
+            <p className="mt-4 text-lg text-slate-600">
+              Upload an MRI image to classify it using the trained deep learning model.
+            </p>
+          </div>
+
+          <ClassifierCard />
+
+        </div>
+      </main>
+
+      <Footer />
     </>
   );
 }
